@@ -1,0 +1,2 @@
+{ "name": "wingforge", "private": true, "type": "module",
+  "scripts": { "play": "node serve.ts", "test": "node engine.test.mjs" } }

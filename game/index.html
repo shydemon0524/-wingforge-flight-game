@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINGFORGE — 60 Rings · 12 Missions · 5 Biomes · 4 Aircraft</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+
+<!-- Title / hangar -->
+<section id="screen-title" class="overlay">
+  <div class="panel title-panel">
+    <h1>WING<span>FORGE</span></h1>
+    <p class="spec">60 RINGS · 12 MISSIONS · 5 BIOMES · 4 AIRCRAFT · LOCK-ON DOGFIGHTS</p>
+    <p class="blurb">Thread checkpoint rings, down rogue drones, and manage energy, fuel and hull
+      across dawn coasts, ember canyons, frost peaks, a neon night city and the storm isles.</p>
+    <h2>1 · Choose aircraft</h2>
+    <div id="craft-row" class="card-row"></div>
+    <h2>2 · Choose mission</h2>
+    <div id="mission-grid" class="mission-grid"></div>
+    <p id="mission-brief" class="brief"></p>
+    <div class="actions">
+      <button id="btn-launch" class="btn primary">▶ Launch mission</button>
+      <button id="btn-how" class="btn">How to fly</button>
+      <button id="btn-free" class="btn">Free flight</button>
+    </div>
+    <p class="keys">←→ / A D bank · ↑↓ / W S climb &amp; dive · Shift boost · Ctrl brake ·
+      F lock-on · Space fire missile · R barrel roll · P pause · M mute</p>
+    <p id="campaign-line" class="campaign"></p>
+  </div>
+</section>
+
+<!-- How to fly -->
+<section id="screen-how" class="overlay hidden">
+  <div class="panel">
+    <h1 class="small">HOW TO FLY</h1>
+    <ul class="how">
+      <li><b>Bank</b> with ← → or A/D. Banking turns you; watch the compass and the objective arrow.</li>
+      <li><b>Climb / dive</b> with ↑ ↓ or W/S. Climbing bleeds speed — dive to regain it. Too slow and you <b>stall</b>: nose drops until speed returns.</li>
+      <li><b>Throttle</b> is automatic cruise; <b>Shift</b> boosts (burns fuel), <b>Ctrl</b> brakes for tight rings.</li>
+      <li><b>Rings:</b> fly through the glowing hoop. Centre hits are <b>BULLSEYE</b> and build your combo multiplier. Missing breaks the combo.</li>
+      <li><b>Drones:</b> press <b>F</b> to lock the nearest drone in front, <b>Space</b> to fire a homing missile. Later missions' drones shoot back — a <b>barrel roll (R)</b> shakes their aim.</li>
+      <li><b>Pickups</b> float on the course: +HULL repairs, +FUEL refills, +MSL reloads, ★ is pure score.</li>
+      <li><b>Terrain kills.</b> The radar (bottom right) shows rings, drones and pickups around you. Hull or fuel at zero ends the run.</li>
+    </ul>
+    <div class="actions"><button id="btn-close-how" class="btn primary">Back to hangar</button></div>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="screen-pause" class="overlay hidden">
+  <div class="panel narrow">
+    <h1 class="small">PAUSED</h1>
+    <div class="actions col">
+      <button id="btn-resume" class="btn primary">Resume (P)</button>
+      <button id="btn-restart" class="btn">Restart mission</button>
+      <button id="btn-quit" class="btn">Abandon to hangar</button>
+    </div>
+  </div>
+</section>
+
+<!-- Debrief -->
+<section id="screen-end" class="overlay hidden">
+  <div class="panel narrow">
+    <h1 id="end-title" class="small">MISSION COMPLETE</h1>
+    <div id="end-grade" class="grade">S</div>
+    <table id="end-stats" class="stats"></table>
+    <div class="actions">
+      <button id="btn-next" class="btn primary">Next mission ▶</button>
+      <button id="btn-retry" class="btn">Fly again</button>
+      <button id="btn-hangar" class="btn">Hangar</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="hidden"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
