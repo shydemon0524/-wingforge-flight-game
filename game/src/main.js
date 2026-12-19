@@ -222,12 +222,14 @@ function update(dt) {
     if (res === 'pass' || res === 'bullseye') {
       r.hit = true; if (!G.demo) G.ringsHit++;
       if (!G.demo) { G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo); }
-      const pts = (res === 'bullseye' ? 500 : 300) * (1 + Math.min(G.combo, 9) * 0.25);
+      const golden = r.id % 5 === 4;
+      const pts = (res === 'bullseye' ? 500 : 300) * (1 + Math.min(G.combo, 9) * 0.25) * (golden ? 3 : 1);
       if (!G.demo) G.score += Math.round(pts);
-      if (res === 'bullseye') { if (!G.demo) G.bullseyes++; sfx.bullseye(); floatText(W / 2, H * 0.34, `BULLSEYE +${Math.round(pts)}`, '#fde68a', 34); }
+      if (golden) { sfx.bullseye(); floatText(W / 2, H * 0.32, `★ GOLDEN RING +${Math.round(pts)}`, '#fbbf24', 36); }
+      else if (res === 'bullseye') { if (!G.demo) G.bullseyes++; sfx.bullseye(); floatText(W / 2, H * 0.34, `BULLSEYE +${Math.round(pts)}`, '#fde68a', 34); }
       else { sfx.ring(G.combo); floatText(W / 2, H * 0.36, `+${Math.round(pts)}  COMBO ×${1 + G.combo}`, '#a7f3d0', 26); }
-      burst(r.x, r.y, r.z, res === 'bullseye' ? '#fde68a' : '#34d399', 22, 30);
-      p.fuel = Math.min(100, p.fuel + 2);
+      burst(r.x, r.y, r.z, golden || res === 'bullseye' ? '#fbbf24' : '#34d399', golden ? 40 : 22, 30);
+      p.fuel = Math.min(100, p.fuel + (golden ? 8 : 2));
     } else if (res === 'near') {
       r.missed = true; if (!G.demo) G.nearMiss++;
       if (!G.demo) G.score += 120;
@@ -459,8 +461,9 @@ function drawRing(r, isNext) {
   const pulse = 1 + Math.sin(performance.now() / 240) * 0.045;
   ctx.save();
   ctx.globalAlpha = clamp(1.25 - pr.dz / 1500, 0.25, 1);
-  ctx.shadowColor = isNext ? '#fbbf24' : '#34d399'; ctx.shadowBlur = isNext ? 26 : 12;
-  ctx.strokeStyle = isNext ? '#fbbf24' : 'rgba(52,211,153,0.85)';
+  const golden = r.id % 5 === 4;
+  ctx.shadowColor = golden ? '#f59e0b' : isNext ? '#fbbf24' : '#34d399'; ctx.shadowBlur = golden || isNext ? 30 : 12;
+  ctx.strokeStyle = golden ? '#f59e0b' : isNext ? '#fbbf24' : 'rgba(52,211,153,0.85)';
   ctx.lineWidth = Math.max(2, rad * 0.14);
   ctx.beginPath(); ctx.arc(pr.x, pr.y, rad * pulse, 0, 7); ctx.stroke();
   ctx.shadowBlur = 0;
@@ -476,7 +479,7 @@ function drawRing(r, isNext) {
   if (isNext && pr.dz > 60) {
     ctx.fillStyle = '#fff'; ctx.font = `800 ${clamp(rad * 0.42, 12, 30)}px system-ui`;
     ctx.textAlign = 'center';
-    ctx.fillText(`${Math.round(pr.dz)}m`, pr.x, pr.y - rad - 12);
+    ctx.fillText(golden ? `★ GOLDEN ${Math.round(pr.dz)}m` : `${Math.round(pr.dz)}m`, pr.x, pr.y - rad - 12);
   }
   ctx.restore();
 }
